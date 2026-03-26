@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>范蠡书院内部研讨会 · 活动方案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8922A;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5E6C8;
+    --ink: #1A1208;
+    --ink-mid: #3D2B0E;
+    --ink-light: #7A6040;
+    --parchment: #FAF6EE;
+    --parchment-deep: #F0E8D8;
+    --red: #8B1A1A;
+    --border: rgba(200,146,42,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 14px;
+  }
+
+  @media print {
+    .no-print { display: none; }
+    body { font-size: 12px; }
+  }
+
+  .cover {
+    background: var(--ink);
+    color: var(--gold-pale);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(200,146,42,0.12) 0%, transparent 70%);
+  }
+
+  .cover-ornament {
+    font-size: 48px;
+    letter-spacing: 12px;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 24px;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .cover-badge {
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    padding: 6px 20px;
+    margin-bottom: 32px;
+  }
+
+  .cover h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.3;
+    color: #FFF8EC;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .cover h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--gold-light);
+    margin-bottom: 40px;
+  }
+
+  .cover-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cover-meta-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-value {
+    font-size: 13px;
+    color: #E8DCC8;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .cover-bottom {
+    position: absolute;
+    bottom: 32px;
+    font-size: 11px;
+    color: rgba(200,146,42,0.5);
+    letter-spacing: 6px;
+  }
+
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    margin-top: 56px;
+  }
+
+  .section-number {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    border-bottom: 2px solid var(--gold-pale);
+    padding-bottom: 8px;
+    flex: 1;
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .agenda-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(26,18,8,0.06);
+  }
+
+  .agenda-header {
+    display: grid;
+    grid-template-columns: 110px 75px 1fr 120px;
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    padding: 12px 20px;
+    gap: 16px;
+  }
+
+  .agenda-row {
+    display: grid;
+    grid-template-columns: 110px 75px 1fr 120px;
+    padding: 16px 20px;
+    gap: 16px;
+    border-bottom: 1px solid var(--parchment-deep);
+    align-items: start;
+  }
+
+  .agenda-row:last-child { border-bottom: none; }
+
+  .agenda-row.highlight { border-left: 3px solid var(--gold); background: rgba(200,146,42,0.04); }
+  .agenda-row.break-row { background: var(--parchment-deep); border-left: 3px solid #ddd; }
+
+  .time-tag {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .duration-tag {
+    font-size: 11px;
+    color: var(--ink-light);
+    background: var(--parchment-deep);
+    padding: 2px 8px;
+    text-align: center;
+    height: fit-content;
+    white-space: nowrap;
+  }
+
+  .agenda-content strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink-mid);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .agenda-content p {
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  .agenda-speaker {
+    font-size: 12px;
+    color: var(--red);
+    font-weight: 500;
+  }
+
+  .speech-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(26,18,8,0.04);
+  }
+
+  .speech-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 10px;
+    background: var(--gold);
+    color: white;
+    padding: 2px 8px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 400;
+  }
+
+  .speech-meta {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 18px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .speech-meta span::before { content: '· '; color: var(--gold); }
+
+  .speech-points { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .speech-points li {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  .speech-points li::before {
+    content: attr(data-num);
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .key-quote {
+    margin: 20px 0;
+    padding: 16px 24px;
+    background: var(--parchment);
+    border-left: 3px solid var(--gold-light);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    color: var(--ink-mid);
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .plan-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .plan-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .plan-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold-pale);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .plan-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    margin-bottom: 10px;
+  }
+
+  .plan-desc { font-size: 12px; color: var(--ink-light); line-height: 1.7; }
+
+  .module-block {
+    background: white;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .module-header {
+    background: var(--ink-mid);
+    color: var(--gold-light);
+    padding: 12px 20px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .time-badge {
+    font-size: 11px;
+    color: var(--gold);
+    background: rgba(200,146,42,0.15);
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+
+  .module-body { padding: 20px; }
+
+  .sub-section { margin-bottom: 16px; }
+
+  .sub-section h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .bullet-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  .bullet-list li::before {
+    content: '▸';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .simple-box {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-mid) 100%);
+    color: var(--gold-pale);
+    padding: 36px 40px;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .simple-box::after {
+    content: '简';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(200,146,42,0.06);
+  }
+
+  .simple-box h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  .simple-box p {
+    font-size: 14px;
+    line-height: 2;
+    color: #E8DCC8;
+    max-width: 680px;
+  }
+
+  .simple-box strong { color: var(--gold-light); }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .pillar {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+  }
+
+  .pillar-icon {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .pillar-label { font-size: 11px; letter-spacing: 2px; color: var(--ink-light); margin-bottom: 8px; }
+
+  .pillar-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    margin-bottom: 10px;
+  }
+
+  .pillar-desc { font-size: 12px; color: var(--ink-light); line-height: 1.7; }
+
+  .qa-section {
+    background: white;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .qa-cat-header {
+    background: var(--parchment);
+    padding: 14px 24px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    border-left: 4px solid var(--gold);
+    border-bottom: 1px solid var(--parchment-deep);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cat-num {
+    width: 28px;
+    height: 28px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .qa-item {
+    padding: 16px 24px 16px 32px;
+    border-bottom: 1px solid var(--parchment-deep);
+  }
+
+  .qa-item:last-child { border-bottom: none; }
+
+  .qa-q {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink-mid);
+    margin-bottom: 8px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .qa-q::before {
+    content: 'Q';
+    color: var(--gold);
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .qa-a {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.8;
+    padding-left: 20px;
+    border-left: 2px solid var(--parchment-deep);
+  }
+
+  .discussion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .discussion-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .discussion-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .discussion-card h4::before { content: '◈'; color: var(--gold-light); }
+
+  .discussion-card p { font-size: 12px; color: var(--ink-light); line-height: 1.7; }
+
+  .notice-box {
+    background: rgba(200,146,42,0.08);
+    border: 1px solid rgba(200,146,42,0.3);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+  }
+
+  .notice-box strong {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .two-col { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+
+  .doc-footer {
+    background: var(--ink);
+    color: rgba(200,146,42,0.5);
+    text-align: center;
+    padding: 32px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 640px) {
+    .plan-grid, .pillars, .two-col, .discussion-grid { grid-template-columns: 1fr; }
+    .cover-meta { grid-template-columns: 1fr; gap: 16px; }
+    .agenda-header, .agenda-row { grid-template-columns: 90px 60px 1fr; }
+    .agenda-header > :last-child, .agenda-row > :last-child { display: none; }
+    .content { padding: 40px 20px; }
+    .module-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-ornament">范蠡</div>
+  <div class="cover-badge">内部研讨会 · 合伙人专属</div>
+  <h1>范蠡联盟链<br>共有制数字人民公社</h1>
+  <h2>三个五年计划 · 项目内部研讨会活动方案</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div>
+      <span class="cover-meta-label">日期</span>
+      <span class="cover-meta-value">本周六下午</span>
+    </div>
+    <div>
+      <span class="cover-meta-label">时间</span>
+      <span class="cover-meta-value">14:30 — 17:00</span>
+    </div>
+    <div>
+      <span class="cover-meta-label">地点</span>
+      <span class="cover-meta-value">南山区工勘大厦25F</span>
+    </div>
+  </div>
+  <div class="cover-bottom">范蠡书院 · 方案设计部 · 内部机密文件</div>
+</div>
+
+<div class="content">
+
+  <!-- 一、背景目标 -->
+  <div class="section-header">
+    <div class="section-number">一</div>
+    <div class="section-title">会议背景与<span>核心目标</span></div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📋 本次研讨会核心任务</strong>
+    本次会议面向现有合伙人，旨在完成两个核心目标：<br>
+    <strong>① 讲清楚</strong>——用最简单的语言让每位合伙人真正理解我们在做什么、为什么做、怎么做；<br>
+    <strong>② 动起来</strong>——激发合伙人的参与热情，让每位合伙人清楚知道自己能做什么、如何带动更多人加入，形成真实行动。
+  </div>
+
+  <div class="simple-box">
+    <h3>📌 一句话说清楚：我们在做什么？</h3>
+    <p>
+      我们在建设一张<strong>基于区块链的消费互联网</strong>——<br>
+      你每一次消费，不再只是花钱，而是在<strong>积累属于你的数字股票</strong>；<br>
+      你的消费数据上链，形成不可篡改的价值记录，<strong>持续产生数字股票增值</strong>；<br>
+      多年之后，这些增值的数字股票，<strong>就是你的养老金</strong>。<br><br>
+      你邀请朋友参与，系统自动奖励你；你的每一步贡献，都被联盟链公平、透明地记录。<br>
+      <strong>这不是金融产品，这是一套全新的消费产权制度。</strong>
+    </p>
+  </div>
+
+  <!-- 二、集团架构 -->
+  <div class="section-header">
+    <div class="section-number">二</div>
+    <div class="section-title">集团<span>顶层架构</span> · 本虚实三位一体</div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-icon">本</div>
+      <div class="pillar-label">举旗帜 · 价值之根</div>
+      <div class="pillar-name">范蠡公益</div>
+      <div class="pillar-desc">以公益为本，树立品牌高度与社会信任，为整个生态确立精神内核与旗帜</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">虚</div>
+      <div class="pillar-label">传道授业 · 价值之道</div>
+      <div class="pillar-name">范蠡书院</div>
+      <div class="pillar-desc">商道文化教育、商业文明传播，承担知识与理念的输出，连接用户心智</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">实</div>
+      <div class="pillar-label">产业落地 · 价值之器</div>
+      <div class="pillar-name">范蠡产业集团</div>
+      <div class="pillar-desc">整合传统产业、孵化新兴产业、布局未来产业，实现实体价值承载</div>
+    </div>
+  </div>
+
+  <div style="background:white;border:1px solid var(--border);padding:20px;margin-bottom:8px;">
+    <p style="font-size:13px;color:var(--ink-light);margin-bottom:12px;font-weight:600;color:var(--ink-mid);">▌ 用户成长路径 LTV 体系（一友二会三班）</p>
+    <p style="font-size:12px;color:var(--ink-light);margin-bottom:14px;">实践载体：范蠡书友会 | 健康分享会 · 财富研讨会 | 文财神研修班 · 陶朱公研修班 · 商圣研修班</p>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;">
+      <span style="background:var(--parchment-deep);padding:5px 10px;color:var(--ink-light);">关注</span>
+      <span style="color:var(--gold);">→</span>
+      <span style="background:var(--parchment-deep);padding:5px 10px;color:var(--ink-light);">粉丝</span>
+      <span style="color:var(--gold);">→</span>
+      <span style="background:var(--parchment-deep);padding:5px 10px;color:var(--ink-light);">书友</span>
+      <span style="color:var(--gold);">→</span>
+      <span style="background:rgba(200,146,42,0.1);padding:5px 10px;color:var(--ink-mid);border:1px solid var(--border);">消费产权人</span>
+      <span style="color:var(--gold);">→</span>
+      <span style="background:rgba(200,146,42,0.15);padding:5px 10px;color:var(--ink-mid);border:1px solid var(--border);">消费产权商</span>
+      <span style="color:var(--gold);">→</span>
+      <span style="background:rgba(200,146,42,0.2);padding:5px 10px;color:var(--gold);border:1px solid var(--gold);">区县合伙人</span>
+      <span style="color:var(--gold);">→</span>
+      <span style="background:rgba(200,146,42,0.25);padding:5px 10px;color:var(--gold);border:1px solid var(--gold);">市级合伙人</span>
+      <span style="color:var(--gold);">→</span>
+      <span style="background:var(--gold);padding:5px 10px;color:white;font-weight:600;">省级合伙人</span>
+    </div>
+  </div>
+
+  <!-- 三、活动流程 -->
+  <div class="section-header">
+    <div class="section-number">三</div>
+    <div class="section-title">活动流程 · <span>2.5小时议程安排</span></div>
+  </div>
+
+  <div class="agenda-wrap">
+    <div class="agenda-header">
+      <span>时间段</span>
+      <span>时长</span>
+      <span>环节内容</span>
+      <span>主持/主讲</span>
+    </div>
+
+    <div class="agenda-row">
+      <div class="time-tag">14:00–14:30</div>
+      <div class="duration-tag">30分钟</div>
+      <div class="agenda-content">
+        <strong>📋 签到 · 茶歇 · 互动破冰</strong>
+        <p>合伙人到场签到，自由茶歇交流，播放范蠡书院品牌短片（3分钟）营造氛围；主持人做简短破冰，邀请到场嘉宾相互介绍，建立连接感</p>
+      </div>
+      <div class="agenda-speaker">主持人</div>
+    </div>
+
+    <div class="agenda-row highlight">
+      <div class="time-tag">14:30–14:45</div>
+      <div class="duration-tag">15分钟</div>
+      <div class="agenda-content">
+        <strong>🎙️ 主持人开场</strong>
+        <p>正式宣布研讨会开始，介绍本次会议背景、议程安排、参会合伙人阵容；明确今天的主题与期待收获</p>
+      </div>
+      <div class="agenda-speaker">主持人</div>
+    </div>
+
+    <div class="agenda-row highlight">
+      <div class="time-tag">14:45–15:15</div>
+      <div class="duration-tag">30分钟</div>
+      <div class="agenda-content">
+        <strong>👑 殷院长致辞 · 战略宣讲</strong>
+        <p>殷院长发表重要讲话：从宏观视野阐述项目历史使命与时代机遇，明确三个5年计划目标，表达对合伙人的信任与期待，发出号召</p>
+      </div>
+      <div class="agenda-speaker">殷院长</div>
+    </div>
+
+    <div class="agenda-row highlight">
+      <div class="time-tag">15:15–16:00</div>
+      <div class="duration-tag">45分钟</div>
+      <div class="agenda-content">
+        <strong>📊 方案详解 · 聚贤主讲</strong>
+        <p>方案设计部聚贤深入讲解：联盟链底层逻辑、共有制数字人民公社运作模型、消费数字股票机制、消费即养老金的实现路径，以及合伙人参与方式与市场奖励机制。配合数字钱包实机演示</p>
+      </div>
+      <div class="agenda-speaker">聚贤</div>
+    </div>
+
+    <div class="agenda-row break-row">
+      <div class="time-tag">16:00–16:10</div>
+      <div class="duration-tag">10分钟</div>
+      <div class="agenda-content">
+        <strong>☕ 短暂休息 · 消化思考</strong>
+        <p>自由茶歇，合伙人可私下交流，整理问题与思路，为讨论环节做准备</p>
+      </div>
+      <div class="agenda-speaker">自由活动</div>
+    </div>
+
+    <div class="agenda-row highlight">
+      <div class="time-tag">16:10–16:40</div>
+      <div class="duration-tag">30分钟</div>
+      <div class="agenda-content">
+        <strong>💬 圆桌讨论 · 开放共创</strong>
+        <p>围绕4个议题展开讨论：①我真的听懂了吗？②我能带谁进来？③我的困惑与顾虑？④我下一步能做什么？主持人引导，殷院长、聚贤现场回应，形成共识</p>
+      </div>
+      <div class="agenda-speaker">全员参与</div>
+    </div>
+
+    <div class="agenda-row highlight">
+      <div class="time-tag">16:40–16:55</div>
+      <div class="duration-tag">15分钟</div>
+      <div class="agenda-content">
+        <strong>❓ 开放问答 · Q&amp;A</strong>
+        <p>合伙人就疑问当场提问，殷院长、聚贤及团队代表共同作答，重点问题公开解答，确保信息对齐</p>
+      </div>
+      <div class="agenda-speaker">殷院长 / 聚贤</div>
+    </div>
+
+    <div class="agenda-row">
+      <div class="time-tag">16:55–17:00</div>
+      <div class="duration-tag">5分钟</div>
+      <div class="agenda-content">
+        <strong>🏁 总结收官 · 号召行动</strong>
+        <p>殷院长做最终号召，明确下一步行动项，发布合伙人专属资料包，合影留念，圆满结束</p>
+      </div>
+      <div class="agenda-speaker">殷院长</div>
+    </div>
+  </div>
+
+  <!-- 四、殷院长致辞 -->
+  <div class="section-header">
+    <div class="section-number">四</div>
+    <div class="section-title">殷院长致辞 · <span>讲话要点参考</span></div>
+  </div>
+
+  <div class="speech-card">
+    <h3>【第一部分】时代背景与历史机遇 <span class="tag">约8分钟</span></h3>
+    <div class="speech-meta">
+      <span>奠定高度</span><span>宏观视野</span><span>激发使命感</span>
+    </div>
+    <ul class="speech-points">
+      <li data-num="①">数字经济时代，消费数据是最大的"被低估资产"——每年数十万亿消费规模产生的数据价值，几乎全部流向平台，消费者颗粒无收。我们要改变这件事。</li>
+      <li data-num="②">中国老龄化加速，传统养老体系压力巨大，个人养老金储备严重不足，社会迫切需要一套新的解决方案。</li>
+      <li data-num="③">范蠡书院的使命：不做旁观者，而是用商道智慧结合Web3技术，重新定义每个普通人与消费之间的关系。</li>
+      <li data-num="④">范蠡2500年前的智慧——取之于民、用之于民。今天我们用科技实现同样的精神：让每一个参与者公平获益，创造即所得。</li>
+    </ul>
+    <div class="key-quote">"消费不再是终点，消费是你积累未来的起点。每一次消费，都是你在为自己存一笔看得见的养老金。"</div>
+  </div>
+
+  <div class="speech-card">
+    <h3>【第二部分】三个5年计划 · 描绘蓝图 <span class="tag">约12分钟</span></h3>
+    <div class="speech-meta">
+      <span>讲清楚方向</span><span>建立信心</span><span>描绘愿景</span>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-num">01</div>
+        <div class="plan-title">第一个5年<br>建链 · 生态播种</div>
+        <div class="plan-desc">完成联盟链底层建设，启动核心消费场景接入，建立第一批消费产权人群体，打通数字钱包体系</div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-num">02</div>
+        <div class="plan-title">第二个5年<br>扩张 · 价值爆发</div>
+        <div class="plan-desc">消费数据资产上链规模化，数字股票市场初步形成，合伙人网络覆盖全国主要城市</div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-num">03</div>
+        <div class="plan-title">第三个5年<br>上市 · 共享分红</div>
+        <div class="plan-desc">消费数据上链上市变现，数字股票大幅增值，真正实现"消费即养老金"的共有制数字经济新样板</div>
+      </div>
+    </div>
+    <ul class="speech-points">
+      <li data-num="①">三个5年，是我们与所有合伙人、用户共同走过的旅程。越早参与，积累越多，未来收益越大。</li>
+      <li data-num="②">今天在座的每一位合伙人，都是第一个5年最重要的建设者。你们的参与，将直接决定这张消费互联网的基础厚度。</li>
+      <li data-num="③">我们不是在画饼，我们是在建基础设施。区块链记录不可篡改，数字钱包实时可见，每一步进展清清楚楚。</li>
+    </ul>
+  </div>
+
+  <div class="speech-card">
+    <h3>【第三部分】号召合伙人行动 <span class="tag">约10分钟</span></h3>
+    <div class="speech-meta">
+      <span>情感共鸣</span><span>激发行动</span><span>明确期待</span>
+    </div>
+    <ul class="speech-points">
+      <li data-num="①">对合伙人表达认可：你们是最早看见这个机会的人。今天在这里，历史会记住你们的选择。</li>
+      <li data-num="②">明确合伙人的核心价值：你们不只是"参与者"，你们是"建设者"——你们带来的每一个用户，都是这张消费互联网的一个节点。</li>
+      <li data-num="③">提出具体期待：会后希望每位合伙人能带动至少3位身边人了解并参与，让这张网络从今天开始真正生长。</li>
+      <li data-num="④">书院将全力提供工具、培训、材料支持，合伙人不是孤军奋战，我们是一支有组织、有文化、有方向的团队。</li>
+    </ul>
+    <div class="key-quote">"范蠡曾三次散尽家财，又三次重建财富——因为他明白，真正的财富不在钱里，在人心里，在信任里。今天我们做的事，也是同样的道理：建立信任，共创价值，让每一个参与者都能真实看见自己的成长。"</div>
+  </div>
+
+  <!-- 五、聚贤讲解 -->
+  <div class="section-header">
+    <div class="section-number">五</div>
+    <div class="section-title">聚贤方案讲解 · <span>详细内容纲要</span></div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-header">
+      模块一 · 用最简单的话讲清楚底层逻辑
+      <span class="time-badge">约10分钟</span>
+    </div>
+    <div class="module-body">
+      <div class="sub-section">
+        <h4>🎯 核心比喻：让每个人都听得懂</h4>
+        <ul class="bullet-list">
+          <li><strong>传统消费：</strong>你花了100元，100元就没了，商家赚了，平台赚了，你什么都没留下。</li>
+          <li><strong>范蠡模式：</strong>你花100元，系统给你记录一笔"消费贡献"，换算成对应的数字股票存入你的数字钱包——就像每次消费都往自己的"数字银行"存了一笔钱。</li>
+          <li><strong>增值路径：</strong>随着越来越多人加入这张消费互联网，你的数字股票持续增值，多年后变现，就是你的养老收入。</li>
+          <li><strong>区块链的作用：</strong>所有记录不可篡改，数字钱包余额实时可见，没有人能动你的账户。这不是你对我们的信任，而是你对技术的信任。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-header">
+      模块二 · 范蠡联盟链与共有制数字人民公社详解
+      <span class="time-badge">约15分钟</span>
+    </div>
+    <div class="module-body">
+      <div class="sub-section">
+        <h4>🔗 什么是范蠡联盟链？</h4>
+        <ul class="bullet-list">
+          <li>联盟链是"多方共同维护、相互监督"的区块链，不属于任何一家公司单独控制，所有参与方共同记账、共同见证</li>
+          <li>专门为消费产权场景设计：记录每一笔消费贡献、每一次邀请奖励、每一个价值节点的增长</li>
+          <li>每位参与者拥有独立数字钱包地址，实时查看资产变化，真正做到"创造即所得，贡献即可见"</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <h4>🏘️ 共有制数字人民公社是什么？</h4>
+        <ul class="bullet-list">
+          <li>"共有制"：参与者共同拥有这张消费互联网的价值，不是平台独享，所有贡献者按比例获得回报</li>
+          <li>"数字人民公社"：以中国传统集体互助精神为内核，用数字技术实现公平分配，每个成员既是贡献者也是受益者</li>
+          <li>通过智能合约，自动、公平、透明地分配所有价值，无需人工干预，不可人为修改</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-header">
+      模块三 · 消费产权 · 数字股票 · 养老金路径
+      <span class="time-badge">约10分钟</span>
+    </div>
+    <div class="module-body">
+      <div class="sub-section">
+        <h4>💹 消费数字股票是怎么来的？</h4>
+        <ul class="bullet-list">
+          <li>每次在范蠡联盟链覆盖的消费场景消费，系统按消费金额自动折算成对应数字股票，实时入账</li>
+          <li>数字股票随平台规模扩大、用户增长而持续增值，不是固定利率，而是共同成长的权益</li>
+          <li>消费数据上链后形成"数据资产"，未来推进数据资产上市，参与者持有的数字股票即可在市场流通变现</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <h4>🏦 消费即存储养老金是怎么实现的？</h4>
+        <ul class="bullet-list">
+          <li>无需额外存钱，日常消费自然转化为养老储备，让养老金积累无感化、场景化、持续化</li>
+          <li>早期参与者积累的数字股票最多、最早；平台规模越大，股票价值越高，养老收益越可观</li>
+          <li>与传统养老金的最大区别：收益透明可见、规则公开不可篡改、增值空间来自实际消费规模增长</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-block">
+    <div class="module-header">
+      模块四 · 合伙人如何参与 · 市场奖励机制
+      <span class="time-badge">约10分钟</span>
+    </div>
+    <div class="module-body">
+      <div class="sub-section">
+        <h4>🤝 合伙人三大参与方式</h4>
+        <ul class="bullet-list">
+          <li><strong>【自用参与】</strong>自己在联盟链覆盖场景消费，积累数字股票，享受平台增值红利</li>
+          <li><strong>【邀请推广】</strong>邀请身边亲友注册参与，获得系统自动发放的市场奖励（奖励实时到账，链上可查）</li>
+          <li><strong>【区域建设】</strong>成为区县/市级/省级合伙人，承接区域推广，享有区域激励分成，参与共建更大的消费互联网</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <h4>💰 市场奖励机制 · 清晰透明</h4>
+        <ul class="bullet-list">
+          <li>所有奖励规则写入联盟链智能合约，不可事后修改，合伙人可随时查看自己的奖励明细</li>
+          <li>邀请奖励：被邀请人每次消费，邀请人对应获得比例奖励，形成持续的被动收益</li>
+          <li>区域合伙人享有区域内所有消费数据产生价值的额外分成，级别越高，分配比例越高</li>
+          <li>数字钱包实时反馈：所有收益、奖励、数字股票变化，均在个人数字钱包实时可见</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <h4>📱 现场演示（重要！）</h4>
+        <ul class="bullet-list">
+          <li>现场打开数字钱包App，展示真实界面：消费积累记录、数字股票持仓、奖励到账明细</li>
+          <li>邀请1-2位已参与的合伙人分享真实数字钱包截图，增强可信度</li>
+          <li>展示消费场景接入演示：从消费动作到链上记录的全流程，不超过3分钟</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 六、讨论环节 -->
+  <div class="section-header">
+    <div class="section-number">六</div>
+    <div class="section-title">圆桌讨论 · <span>环节设计</span></div>
+  </div>
+
+  <div class="notice-box">
+    <strong>🗣️ 讨论环节主持原则</strong>
+    主持人引导节奏，确保每个议题有充分时间讨论；殷院长、聚贤随时补充回应；鼓励争论与提问，避免流于形式；最终提炼共识，形成可执行的行动项。
+  </div>
+
+  <div class="discussion-grid">
+    <div class="discussion-card">
+      <h4>议题一：我真的听懂了吗？</h4>
+      <p>请每位合伙人用1句话说出自己对"消费数字股票"的理解。目的：检验内化程度，发现理解盲点，帮助聚贤进一步澄清，也帮助合伙人找到讲给别人听的最佳语言。</p>
+    </div>
+    <div class="discussion-card">
+      <h4>议题二：我能带谁进来？</h4>
+      <p>思考身边3类人：①有养老焦虑的朋友 ②有创业意愿的朋友 ③有消费习惯的朋友。讨论：哪类人最容易被打动？用什么切入方式最自然？形成可复用的推广话术。</p>
+    </div>
+    <div class="discussion-card">
+      <h4>议题三：我的困惑与顾虑</h4>
+      <p>开放式讨论：合伙人目前最大的疑虑是什么？是技术可信度、收益预期、还是推广难度？主持人记录，殷院长和聚贤当场回应，形成"合伙人疑问解答手册"素材。</p>
+    </div>
+    <div class="discussion-card">
+      <h4>议题四：下一步我能做什么？</h4>
+      <p>每位合伙人提出1个具体的、可在未来2周内执行的行动承诺（如：邀请XX人了解、在某个场合分享、建立微信群等），主持人汇总，形成集体行动清单。</p>
+    </div>
+  </div>
+
+  <!-- 七、Q&A预设 -->
+  <div class="section-header">
+    <div class="section-number">七</div>
+    <div class="section-title">预设问答 · <span>合伙人最可能提出的问题</span></div>
+  </div>
+
+  <div class="qa-section">
+
+    <div class="qa-cat-header">
+      <span class="cat-num">A</span>
+      关于项目本质与可信度
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">这跟传统的"消费返利"、"积分系统"有什么本质区别？</div>
+      <div class="qa-a">传统积分是商家单方面的承诺，可以随时更改或清零；我们的数字股票写在区块链上，规则由智能合约执行，任何人无法单方面修改。更关键的是，我们的价值来源不是商家补贴，而是整个消费互联网成长产生的真实数据资产价值，具有内生的增值逻辑。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">区块链记账，我们能真的自己验证吗？数字钱包怎么查看？</div>
+      <div class="qa-a">范蠡联盟链的账本是参与方共同维护的，所有合伙人都可以通过专属数字钱包实时查看自己的资产变化记录。每一笔消费贡献、每一次奖励到账，都有对应的链上哈希值可以查询，做到"所有权在你手里，记录在链上，任何人无法篡改"。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">这是金融产品吗？受监管吗？</div>
+      <div class="qa-a">我们的模式是"消费产权"而非金融投资产品——本质是消费者对自己消费数据的产权主张和价值分享权，不是以金融回报为核心承诺的投资产品。我们在法律团队的严格把关下设计运营架构，确保合法合规运营。具体监管合规细节，法务团队会在后续资料中详细说明。</div>
+    </div>
+
+    <div class="qa-cat-header">
+      <span class="cat-num">B</span>
+      关于收益与参与方式
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">我参与之后具体能得到什么？收益是多少？</div>
+      <div class="qa-a">参与分两个维度：一是消费积累的数字股票（长期增值，类似持股）；二是邀请推广的市场奖励（即时到账）。具体收益不设固定承诺，因为数字股票的价值随平台规模增长而增值，越早参与积累越多、增值空间越大。原则是：规则透明、算法公开、实时可查，不做不切实际的收益承诺。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">我需要先投入多少钱？</div>
+      <div class="qa-a">成为消费产权人无需额外投入，日常消费即可积累数字股票。成为合伙人根据级别有不同的资源投入要求，主要用于区域市场建设、培训和运营支持。具体合伙人资源投入方案，聚贤会在会后向有意向的合伙人单独详细说明。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">数字股票什么时候可以变现？</div>
+      <div class="qa-a">按三个5年计划路线图，第二个5年阶段将推进消费数据资产市场化，第三个5年目标推动消费数据上链上市，届时数字股票可在对应市场流通变现。当前阶段数字股票主要是价值积累，我们的核心价值主张是"长期主义的消费养老"，不建议以短期变现为目的参与。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">邀请朋友参与，奖励怎么结算？是稳定的吗？</div>
+      <div class="qa-a">邀请奖励通过智能合约自动计算和发放，实时入账数字钱包，不存在人工干预或延迟结算。奖励规则一经写入链上合约，不可单方面修改。被邀请人的每次消费产生的奖励，会持续流向邀请人，形成长期被动收益，不是一次性奖励。</div>
+    </div>
+
+    <div class="qa-cat-header">
+      <span class="cat-num">C</span>
+      关于推广与用户运营
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">我怎么向身边的人解释这件事？大多数人听不懂区块链。</div>
+      <div class="qa-a">不需要讲区块链，只需要讲"消费存养老金"这一个点：你每天都在消费，以前这些钱花完就没了，现在你可以把消费换成自己的数字股票，多年后增值变现就是你的养老金。区块链只是保证"你的股票不会被人偷走、不会被人改掉"的技术保障，讲出来就是安全感，不需要大家懂技术。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">如果朋友问这会不会是传销或骗局，我怎么回答？</div>
+      <div class="qa-a">首先，传销的核心特征是"以发展下线为主要盈利手段，且必须缴纳入门费"——我们的模式是消费积累产权，消费是价值来源而非入门费，邀请奖励是附加激励而非主要盈利手段。其次，所有规则公开透明，链上可查，没有暗箱操作空间。遇到质疑，最好的回答是：邀请朋友亲自来了解，参加我们的分享会，用事实回答问题。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">范蠡书院的"一友二会三班"体系，我们怎么把新用户引入这个路径？</div>
+      <div class="qa-a">推荐从"健康分享会"或"财富研讨会"切入——这两个场景话题普世、接受度高，不需要对方对区块链或商道文化有前置了解。通过会场体验，用户自然对范蠡书友会产生兴趣，进而引导到消费产权人、研修班等更深度的参与。书院会提供标准化的会议物料和话术手册，合伙人不需要从零开始设计流程。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">如果我推广的用户后来不消费了、退出了，对我的收益有影响吗？</div>
+      <div class="qa-a">你的邀请奖励与被邀请人的持续消费挂钩——对方活跃消费时你持续受益。若对方不活跃，对应奖励自然停止，但不影响你已积累的数字股票和其他用户带来的奖励。这个设计本身也鼓励合伙人帮助网络中的用户保持活跃，因为生态活跃对所有人都有利。</div>
+    </div>
+
+    <div class="qa-cat-header">
+      <span class="cat-num">D</span>
+      关于集团与项目发展
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">合伙人级别之间有竞争关系吗？省级合伙人会不会压制市级合伙人的收益？</div>
+      <div class="qa-a">合伙人体系是分层协作而非零和竞争——不同级别合伙人各有对应区域和角色定位，上级合伙人的收益来自区域整体规模增长，而非从下级合伙人身上扣取。设计原则是：整个生态做大，所有人的蛋糕都变大，体系鼓励协作、不鼓励内耗。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">三个5年计划，如果第一个5年没达到预期目标怎么办？</div>
+      <div class="qa-a">三个5年计划是方向性规划，每个阶段有具体里程碑目标，会根据实际进展动态调整节奏，但方向不变。区块链底层一旦建成，数据是真实存在的资产，不会因为时间节点调整而消失。参与者积累的数字股票和消费贡献记录永久存在链上，不受时间节点影响。我们承诺定期向合伙人透明公开进展报告。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">范蠡产业集团整合了哪些传统产业？现在有哪些实体业务支撑？</div>
+      <div class="qa-a">这个问题涉及具体业务布局，建议会后由聚贤或相关部门提供详细的业务介绍资料。今天的会议核心聚焦在联盟链的顶层逻辑和合伙人参与路径，后续将安排专门的产业板块专题分享，届时为大家详细拆解每个产业版块的进展与规划。</div>
+    </div>
+
+  </div>
+
+  <!-- 八、筹备清单 -->
+  <div class="section-header">
+    <div class="section-number">八</div>
+    <div class="section-title">活动筹备 · <span>执行检查清单</span></div>
+  </div>
+
+  <div class="two-col">
+    <div class="speech-card">
+      <h3>【会前准备】</h3>
+      <ul class="bullet-list" style="margin-top:12px;">
+        <li>合伙人邀约确认名单，提前发送会议确认函与地址导航</li>
+        <li>准备合伙人专属签到礼（范蠡书院品牌物料、资料手册）</li>
+        <li>PPT/展示物料确认：殷院长讲话稿、聚贤方案PPT、品牌短片</li>
+        <li>场地布置：品牌易拉宝、主题背景板、茶歇台</li>
+        <li>音响、投影、录像设备调试（录像留存全程）</li>
+        <li>打印"一句话说明白"卡片（供讨论环节使用）</li>
+        <li>准备数字钱包演示设备（实机展示，备用充电设备）</li>
+      </ul>
+    </div>
+    <div class="speech-card">
+      <h3>【会中执行】</h3>
+      <ul class="bullet-list" style="margin-top:12px;">
+        <li>主持人严格把控时间节奏，每个环节提前2分钟提示</li>
+        <li>讨论环节安排专人记录合伙人发言与问题</li>
+        <li>问答环节准备举手排号机制，避免抢话</li>
+        <li>准备现场意向登记表（有意愿升级合伙人级别的）</li>
+        <li>准备合影区（品牌背景板），结束后统一合影</li>
+      </ul>
+    </div>
+    <div class="speech-card">
+      <h3>【会后跟进】</h3>
+      <ul class="bullet-list" style="margin-top:12px;">
+        <li>48小时内发送会议纪要与活动资料包给全体参会合伙人</li>
+        <li>整理合伙人提出的问题，形成FAQ文档，持续更新</li>
+        <li>跟进有意向升级合伙人的个别沟通</li>
+        <li>建立本次研讨会合伙人专属微信群，持续运营</li>
+        <li>2周后回访：了解合伙人推广进展，提供持续支持</li>
+      </ul>
+    </div>
+    <div class="speech-card">
+      <h3>【物料清单】</h3>
+      <ul class="bullet-list" style="margin-top:12px;">
+        <li>范蠡联盟链项目白皮书（简版/合伙人版）</li>
+        <li>三个5年计划路线图（印刷版）</li>
+        <li>合伙人权益手册（包含奖励机制详解）</li>
+        <li>数字钱包注册与使用指南</li>
+        <li>"消费即养老金"一页纸用户版说明（供合伙人分发）</li>
+        <li>范蠡书院品牌礼品（书签/茶叶/文创等）</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="doc-footer">
+  范蠡书院 · 内部机密文件 · 仅限合伙人内部使用 · 请勿外传
+</div>
+
+</body>
+</html>
